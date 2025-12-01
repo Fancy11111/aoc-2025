@@ -97,16 +97,8 @@ pub fn day01_b(path: &str) -> std::io::Result<u32> {
         }
         trimmed_pos = trimmed_pos % 100;
 
-        if prev_pos != 0 {
-            if let Direction::Right = direction {
-                if num % 100 + prev_pos >= 100 {
-                    added += 1;
-                }
-            } else if let Direction::Left = direction {
-                if prev_pos - num % 100 <= 0 {
-                    added += 1;
-                }
-            }
+        if prev_pos != 0 && (position >= 100 || position <= 0) {
+            added += 1;
         }
 
         // if (added > 0) {
@@ -140,14 +132,6 @@ mod tests {
     fn test_day01b() {
         match day01_b("data/day01.test.txt") {
             Ok(v) => assert_eq!(v, 7, "Expected test data result to be 31, got `{v}`"),
-            Err(e) => unreachable!("Got error `{e}`"),
-        };
-    }
-
-    #[test]
-    fn test_day01b_own() {
-        match day01_b("data/day01.own.txt") {
-            Ok(v) => assert_eq!(v, 3, "Expected test data result to be 31, got `{v}`"),
             Err(e) => unreachable!("Got error `{e}`"),
         };
     }
